@@ -17,14 +17,16 @@ jobs:
           - {GOOS: linux, GOARCH: arm, GOARM: 7, CC: arm-linux-gnueabihf-gcc, PKG_CONFIG_PATH: /usr/lib/arm-linux-gnueabihf/pkgconfig, RUNS_ON: ubuntu-26.04-arm}
           - {GOOS: linux, GOARCH: arm64, CC: gcc, PKG_CONFIG_PATH: /usr/lib/aarch64-linux-gnu/pkgconfig, RUNS_ON: ubuntu-26.04-arm}
     steps:
-      - name: Install Go
-        uses: actions/setup-go@v2
-        with:
-          go-version: 1.x
       - name: Checkout repository
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
+      - name: Install Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: 1.x
+          cache: true
+          cache-dependency-path: 'go.sum'
       - name: Install C cross toolchain and arch-dependent PC/SC dev libraries
         run: |
           set -eux
@@ -73,7 +75,7 @@ jobs:
           CC: ${{ matrix.CC }}
           PKG_CONFIG_PATH: ${{ matrix.PKG_CONFIG_PATH }}
       - name: Upload workflow artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: sbctl-binaries-${{ matrix.GOOS }}-${{ matrix.GOARCH }}
           path: sbctl-*
@@ -86,7 +88,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Download workflow artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: '**'
           merge-multiple: true
