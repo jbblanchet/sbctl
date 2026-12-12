@@ -16,6 +16,7 @@ func TestSignVerify(t *testing.T) {
 	g := NewWithT(t)
 
 	guest.SkipIfNotInVM(t)
+	g.Expect(os.Setenv("GOCOVERDIR", "/testdata/coverage")).To(Succeed())
 
 	// The VM has no lsblk, so point sbctl at a fixed ESP location
 	g.Expect(os.Setenv("ESP_PATH", "/testdata")).To(Succeed())

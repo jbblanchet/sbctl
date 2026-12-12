@@ -4,6 +4,7 @@
 package main
 
 import (
+	"os"
 	"testing"
 
 	"github.com/foxboron/go-uefi/efi"
@@ -16,6 +17,7 @@ func TestEnrollKeys(t *testing.T) {
 	g := NewWithT(t)
 
 	guest.SkipIfNotInVM(t)
+	g.Expect(os.Setenv("GOCOVERDIR", "/testdata/coverage")).To(Succeed())
 
 	g.Expect(efi.GetSecureBoot()).To(BeFalse(), "should not be in secure boot mode")
 	g.Expect(efi.GetSetupMode()).To(BeTrue(), "should be in setup mode")

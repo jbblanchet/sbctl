@@ -20,6 +20,7 @@ func TestRotateKeys(t *testing.T) {
 	g := NewWithT(t)
 
 	guest.SkipIfNotInVM(t)
+	g.Expect(os.Setenv("GOCOVERDIR", "/testdata/coverage")).To(Succeed())
 
 	beforeHash, _ := md5File("/testdata/bzImage.signed")
 

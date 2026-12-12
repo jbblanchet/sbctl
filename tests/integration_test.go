@@ -97,7 +97,7 @@ func CopyFile(src, dst string) bool {
 }
 
 func buildSbctl() error {
-	cmd := exec.Command("go", "build", "-o", "shared/sbctl", "../cmd/sbctl")
+	cmd := exec.Command("go", "build", "-o", "shared/sbctl", "-cover", "../cmd/sbctl")
 	cmd.Stdout = os.Stdout
 	cmd.Stderr = os.Stderr
 

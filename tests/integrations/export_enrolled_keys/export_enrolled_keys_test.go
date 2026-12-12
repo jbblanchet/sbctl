@@ -22,6 +22,7 @@ func TestExportEnrolledKeysDer(t *testing.T) {
 	g := NewWithT(t)
 
 	guest.SkipIfNotInVM(t)
+	g.Expect(os.Setenv("GOCOVERDIR", "/testdata/coverage")).To(Succeed())
 
 	out, err := utils.ExecWithOutput("sbctl export-enrolled-keys --dir /tmp/exported-der --format der")
 	g.Expect(err).ToNot(HaveOccurred(), out)
@@ -42,6 +43,7 @@ func TestExportEnrolledKeysEsl(t *testing.T) {
 	g := NewWithT(t)
 
 	guest.SkipIfNotInVM(t)
+	g.Expect(os.Setenv("GOCOVERDIR", "/testdata/coverage")).To(Succeed())
 
 	out, err := utils.ExecWithOutput("sbctl export-enrolled-keys --dir /tmp/exported-esl --format esl")
 	g.Expect(err).ToNot(HaveOccurred(), out)

@@ -4,6 +4,7 @@
 package main
 
 import (
+	"os"
 	"testing"
 
 	"github.com/foxboron/sbctl/tests/utils"
@@ -15,6 +16,7 @@ func TestListEnrolledKeys(t *testing.T) {
 	g := NewWithT(t)
 
 	guest.SkipIfNotInVM(t)
+	g.Expect(os.Setenv("GOCOVERDIR", "/testdata/coverage")).To(Succeed())
 
 	out, err := utils.ExecWithOutput("sbctl list-enrolled-keys")
 	g.Expect(err).ToNot(HaveOccurred(), out)

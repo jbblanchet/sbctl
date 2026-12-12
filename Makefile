@@ -73,12 +73,19 @@ test:
 .PHONY: integration
 integration:
 	rm -rf ./tests/shared
-	mkdir ./tests/shared
+	mkdir -p ./tests/shared/coverage
 	cp ./tests/sbctl.conf ./tests/shared/sbctl.conf
 	cp ./tests/bzImage ./tests/shared/bzImage
 	# vmtest doesn't allow provide a way to pass --tags to the command that compiles
 	# the test (see: vmtest.RunGoTestsInVM) so we pass it as an env variable.
 	GOFLAGS=--tags=integration go test -v tests/integration_test.go
+
+.PHONY: integration-coverage
+integration-coverage: integration
+	mkdir -p coverage
+	go tool covdata textfmt -i=tests/shared/coverage -o coverage/integration.out
+	go tool cover -html=coverage/integration.out -o coverage/integration.html
+	@echo "Coverage written to coverage/integration.out and coverage/integration.html"
 
 .PHONY: local-aur
 .ONESHELL:
